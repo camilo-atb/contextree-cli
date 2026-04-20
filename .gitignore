@@ -1,0 +1,41 @@
+# Binarios compilados
+/contextree
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Archivos de entorno con secretos
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Salidas de compilación y dist
+/bin/
+/dist/
+*.o
+*.a
+
+# Go
+go.sum.bak
+vendor/
+
+# Reportes y outputs generados (documentación temporal)
+/reports/
+*.ai.md
+*.ai.docx
+*.template.ai.docx
+
+# Archivos temporales
+*.tmp
+*.log
+/tmp/

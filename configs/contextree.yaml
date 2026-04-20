@@ -1,0 +1,38 @@
+default_profile: agnostic
+# Primer nivel de configuración
+profiles:
+  my-team:
+    name: my-team
+    description: Perfil corporativo del equipo
+    relaxed: false
+    exclude:
+      - vendor/
+      - third_party/
+      - generated/
+    rules:
+      domain_independence: error
+      mixed_responsibility:
+        severity: warning
+        options:
+          allow_analyzer_os: true
+        exclude:
+          - internal/application/analyze/
+# Segundo nivel de configuración
+analysis:
+  # default_profile: agnostic
+  profiles:
+    hexagonal-audit:
+      description: Auditoria estricta hexagonal
+      rules:
+        domain_independence: error
+        ports_exist: error
+        app_depends_on_domain: warning
+
+ai:
+  provider: gemini
+  model: gemini-3-flash-preview
+  api_key_env: GEMINI_API_KEY
+  fallback_to_mock: true
+
+
+# go run main.go analyze C:\Users\ctellez\Downloads\TREE --profile=hexagonal-strict
